@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GlowCall Light</string>
+    <string name="app_tagline">Screen ring-light overlay for video calls in the dark</string>
+    <string name="tile_label">GlowCall Light</string>
+
+    <string name="permission_overlay_title">Display Over Other Apps</string>
+    <string name="permission_overlay_desc">Required so the glow frame stays visible over WhatsApp, Zoom, Meet, or any video call app.</string>
+    <string name="permission_overlay_grant">Grant Overlay Access</string>
+    <string name="permission_overlay_granted">Overlay permission granted</string>
+
+    <string name="permission_brightness_title">Hardware Brightness Boost (Optional)</string>
+    <string name="permission_brightness_desc">Lets GlowCall temporarily raise screen brightness during dark calls and restore it when turned off.</string>
+    <string name="permission_brightness_grant">Allow Brightness Control</string>
+
+    <string name="btn_start_light">Turn On Call Light</string>
+    <string name="btn_stop_light">Turn Off Call Light</string>
+    <string name="status_running">Light overlay active over other apps</string>
+    <string name="status_paused">Service ready • Light dimmed off</string>
+    <string name="status_stopped">Light overlay is off</string>
+
+    <string name="section_mode">Overlay Style</string>
+    <string name="mode_ring">Ring Frame</string>
+    <string name="mode_top_bar">Studio Top</string>
+    <string name="mode_full_tint">Full Soft Glow</string>
+
+    <string name="section_presets">Color Presets</string>
+    <string name="section_tuning">Light &amp; Color Tuning</string>
+    <string name="label_brightness">Light Intensity</string>
+    <string name="label_temperature">Warmth (Kelvin)</string>
+    <string name="label_hue">Custom Color Tint</string>
+    <string name="label_thickness">Frame Thickness</string>
+    <string name="label_softness">Edge Softness</string>
+
+    <string name="section_options">Call Helpers</string>
+    <string name="option_floating_pill">Floating Mini Controller</string>
+    <string name="option_floating_pill_desc">Shows a small draggable pill during calls to toggle or boost light quickly.</string>
+    <string name="option_hardware_boost">Boost Display Brightness</string>
+    <string name="option_hardware_boost_desc">Raises phone brightness while light is on and restores your original level afterward.</string>
+    <string name="option_keep_screen_on">Keep Screen Awake</string>
+    <string name="option_keep_screen_on_desc">Prevents screen dimming while the overlay light is active.</string>
+
+    <string name="notif_channel_name">GlowCall Active Light</string>
+    <string name="notif_channel_desc">Persistent controls while screen light overlay is active over video calls</string>
+    <string name="notif_title_on">GlowCall Light is On</string>
+    <string name="notif_title_paused">GlowCall Light is Paused</string>
+    <string name="notif_text">Tap to open studio controls or use quick actions below.</string>
+    <string name="notif_action_toggle_off">Dim Off</string>
+    <string name="notif_action_toggle_on">Light On</string>
+    <string name="notif_action_stop">Stop</string>
+</resources>
