@@ -129,6 +129,7 @@ class ScreenLightView @JvmOverloads constructor(
         when (key.mode) {
             OverlayMode.RING_FRAME -> drawRingFrame(offscreen, bw.toFloat(), bh.toFloat(), thicknessPx, key)
             OverlayMode.TOP_BAR -> drawTopBar(offscreen, bw.toFloat(), bh.toFloat(), thicknessPx, key)
+            OverlayMode.TOP_BOTTOM_BARS -> drawTopBottomBars(offscreen, bw.toFloat(), bh.toFloat(), thicknessPx, key)
             OverlayMode.FULL_TINT -> Unit
         }
     }
@@ -177,16 +178,44 @@ class ScreenLightView @JvmOverloads constructor(
         // Studio top bar sits thicker near the front camera and fades gently downward.
         val barHeight = (thicknessPx * 2.4f).coerceIn(bw * 0.12f, bh * 0.55f)
         val solidStop = (0.45f * (1f - key.softness * 0.75f)).coerceIn(0.08f, 0.7f)
+        drawHorizontalGlowBar(canvas, bw, startY = 0f, endY = barHeight, key.colorWithAlpha, solidStop)
+    }
 
+    private fun drawTopBottomBars(
+        canvas: Canvas,
+        bw: Float,
+        bh: Float,
+        thicknessPx: Float,
+        key: RenderKey
+    ) {
+        // Dual horizontal bars at top and bottom keep the middle call area unobstructed.
+        val barHeight = (thicknessPx * 2.0f).coerceIn(bw * 0.10f, bh * 0.40f)
+        val solidStop = (0.45f * (1f - key.softness * 0.75f)).coerceIn(0.08f, 0.7f)
+
+        drawHorizontalGlowBar(canvas, bw, startY = 0f, endY = barHeight, key.colorWithAlpha, solidStop)
+        val bottomTop = (bh - barHeight).coerceAtLeast(bh * 0.55f)
+        drawHorizontalGlowBar(canvas, bw, startY = bh, endY = bottomTop, key.colorWithAlpha, solidStop)
+    }
+
+    private fun drawHorizontalGlowBar(
+        canvas: Canvas,
+        bw: Float,
+        startY: Float,
+        endY: Float,
+        colorWithAlpha: Int,
+        solidStop: Float
+    ) {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
-                0f, 0f,
-                0f, barHeight,
-                intArrayOf(key.colorWithAlpha, key.colorWithAlpha, Color.TRANSPARENT),
+                0f, startY,
+                0f, endY,
+                intArrayOf(colorWithAlpha, colorWithAlpha, Color.TRANSPARENT),
                 floatArrayOf(0f, solidStop, 1f),
                 Shader.TileMode.CLAMP
             )
         }
-        canvas.drawRect(0f, 0f, bw, barHeight, paint)
+        val top = minOf(startY, endY)
+        val bottom = maxOf(startY, endY)
+        canvas.drawRect(0f, top, bw, bottom, paint)
     }
 }

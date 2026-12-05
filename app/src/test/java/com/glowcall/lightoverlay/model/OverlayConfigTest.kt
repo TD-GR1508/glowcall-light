@@ -28,7 +28,17 @@ class OverlayConfigTest {
     @Test
     fun overlayMode_fromIdFallsBackToRingFrame() {
         assertEquals(OverlayMode.TOP_BAR, OverlayMode.fromId("top_bar"))
+        assertEquals(OverlayMode.TOP_BOTTOM_BARS, OverlayMode.fromId("top_bottom_bars"))
         assertEquals(OverlayMode.RING_FRAME, OverlayMode.fromId("unknown_mode"))
         assertEquals(OverlayMode.RING_FRAME, OverlayMode.fromId(null))
+    }
+
+    @Test
+    fun effectiveAlpha_topBottomBarsReachesFullBrightnessAtMaxIntensity() {
+        val config = OverlayConfig(
+            mode = OverlayMode.TOP_BOTTOM_BARS,
+            intensity = 1.0f
+        )
+        assertEquals(1.0f, config.effectiveAlpha(), 0.001f)
     }
 }

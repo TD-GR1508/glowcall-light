@@ -22,6 +22,7 @@
     <string name="section_mode">Overlay Style</string>
     <string name="mode_ring">Ring Frame</string>
     <string name="mode_top_bar">Studio Top</string>
+    <string name="mode_top_bottom">Top + Bottom</string>
     <string name="mode_full_tint">Full Soft Glow</string>
 
     <string name="section_presets">Color Presets</string>

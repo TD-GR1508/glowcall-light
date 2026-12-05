@@ -5,6 +5,7 @@ import com.glowcall.lightoverlay.util.ColorMath
 enum class OverlayMode(val id: String) {
     RING_FRAME("ring_frame"),
     TOP_BAR("top_bar"),
+    TOP_BOTTOM_BARS("top_bottom_bars"),
     FULL_TINT("full_tint");
 
     companion object {
@@ -95,8 +96,9 @@ data class OverlayConfig(
     fun effectiveAlpha(): Float {
         val clamped = intensity.coerceIn(0.05f, 1.0f)
         return when (mode) {
-            OverlayMode.RING_FRAME -> (0.25f + clamped * 0.75f).coerceIn(0.25f, 1.0f)
-            OverlayMode.TOP_BAR -> (0.25f + clamped * 0.75f).coerceIn(0.25f, 1.0f)
+            OverlayMode.RING_FRAME,
+            OverlayMode.TOP_BAR,
+            OverlayMode.TOP_BOTTOM_BARS -> (0.25f + clamped * 0.75f).coerceIn(0.25f, 1.0f)
             // Keep full-screen tint translucent so the call video underneath remains clearly visible.
             OverlayMode.FULL_TINT -> (0.08f + clamped * 0.52f).coerceIn(0.08f, 0.60f)
         }

@@ -39,6 +39,7 @@ class MainActivity : AppCompatActivity() {
 
     private var updatingUiProgrammatically = false
     private val presetChips = mutableMapOf<String, LinearLayout>()
+    private lateinit var modeButtons: Map<OverlayMode, MaterialButton>
 
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -162,15 +163,16 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        binding.modeToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (updatingUiProgrammatically || !isChecked) return@addOnButtonCheckedListener
-            val mode = when (checkedId) {
-                R.id.btnModeRing -> OverlayMode.RING_FRAME
-                R.id.btnModeTopBar -> OverlayMode.TOP_BAR
-                R.id.btnModeFullTint -> OverlayMode.FULL_TINT
-                else -> OverlayMode.RING_FRAME
+        modeButtons = mapOf(
+            OverlayMode.RING_FRAME to binding.btnModeRing,
+            OverlayMode.TOP_BAR to binding.btnModeTopBar,
+            OverlayMode.TOP_BOTTOM_BARS to binding.btnModeTopBottom,
+            OverlayMode.FULL_TINT to binding.btnModeFullTint
+        )
+        modeButtons.forEach { (mode, button) ->
+            button.setOnClickListener {
+                repository.updateConfig { it.copy(mode = mode) }
             }
-            repository.updateConfig { it.copy(mode = mode) }
         }
 
         binding.sliderIntensity.addOnChangeListener { _, value, fromUser ->
@@ -264,13 +266,17 @@ class MainActivity : AppCompatActivity() {
     private fun renderConfig(cfg: OverlayConfig) {
         updatingUiProgrammatically = true
         try {
-            val modeButtonId = when (cfg.mode) {
-                OverlayMode.RING_FRAME -> R.id.btnModeRing
-                OverlayMode.TOP_BAR -> R.id.btnModeTopBar
-                OverlayMode.FULL_TINT -> R.id.btnModeFullTint
-            }
-            if (binding.modeToggleGroup.checkedButtonId != modeButtonId) {
-                binding.modeToggleGroup.check(modeButtonId)
+            val selectedBg = Color.parseColor("#2A3244")
+            val unselectedBg = Color.TRANSPARENT
+            val activeAccent = ContextCompat.getColor(this, R.color.accent_amber)
+            val subtleStroke = ContextCompat.getColor(this, R.color.stroke_subtle)
+            val primaryText = ContextCompat.getColor(this, R.color.text_primary)
+
+            modeButtons.forEach { (mode, button) ->
+                val selected = mode == cfg.mode
+                button.backgroundTintList = ColorStateList.valueOf(if (selected) selectedBg else unselectedBg)
+                button.strokeColor = ColorStateList.valueOf(if (selected) activeAccent else subtleStroke)
+                button.setTextColor(if (selected) activeAccent else primaryText)
             }
 
             binding.sliderIntensity.value = (cfg.intensity * 100f).coerceIn(10f, 100f)
